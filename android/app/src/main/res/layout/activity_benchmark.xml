@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/benchmarkScroll"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="批量基准测试" android:textSize="24sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="选择一批本地测试图片，输出 FPS 与可用于计算 mAP 的检测结果。测试期间请保持本页在前台。" android:paddingTop="8dp" />
+        <Spinner android:id="@+id/benchmarkModel" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:contentDescription="基准测试模型" />
+        <TextView android:id="@+id/benchmarkPrecisionNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" />
+        <Button android:id="@+id/benchmarkSelect" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="选择图片（可多选）" />
+        <Button android:id="@+id/benchmarkImportZip" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="导入图片 ZIP" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="支持 ZIP 内子文件夹；保留图片原文件名，自动跳过标注等非图片文件。" />
+        <TextView android:id="@+id/benchmarkSelected" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="已选择 0 张图片" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="置信度（mAP 建议 0.001）" android:labelFor="@id/benchmarkConfidence" />
+                <EditText android:id="@+id/benchmarkConfidence" android:layout_width="match_parent" android:layout_height="48dp" android:inputType="numberDecimal" android:singleLine="true" android:text="0.001" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="NMS IoU" android:labelFor="@id/benchmarkNms" />
+                <EditText android:id="@+id/benchmarkNms" android:layout_width="match_parent" android:layout_height="48dp" android:inputType="numberDecimal" android:singleLine="true" android:text="0.45" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="预热次数" android:labelFor="@id/benchmarkWarmup" />
+                <EditText android:id="@+id/benchmarkWarmup" android:layout_width="match_parent" android:layout_height="48dp" android:inputType="number" android:singleLine="true" android:text="50" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="测量轮数" android:labelFor="@id/benchmarkRepeats" />
+                <EditText android:id="@+id/benchmarkRepeats" android:layout_width="match_parent" android:layout_height="48dp" android:inputType="number" android:singleLine="true" android:text="1" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CPU 线程" android:labelFor="@id/benchmarkThreads" />
+                <EditText android:id="@+id/benchmarkThreads" android:layout_width="match_parent" android:layout_height="48dp" android:inputType="number" android:singleLine="true" android:text="4" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="输入 640×640 · batch=1 · 每图最多 300 个框\nFPS 不计预热、图片读取和解码时间；多轮只重复计时，不重复导出预测。" android:paddingTop="4dp" android:paddingBottom="8dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <Button android:id="@+id/benchmarkStart" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="开始测试" android:enabled="false" />
+            <Button android:id="@+id/benchmarkCancel" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="停止当前操作" android:enabled="false" />
+        </LinearLayout>
+        <ProgressBar android:id="@+id/benchmarkProgress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true" android:visibility="gone" />
+        <TextView android:id="@+id/benchmarkStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="选择测试图片后开始。" android:textSize="18sp" android:textIsSelectable="true" android:paddingTop="8dp" android:paddingBottom="8dp" />
+        <Button android:id="@+id/benchmarkExport" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="导出最近测试结果 ZIP" android:enabled="false" />
+    </LinearLayout>
+</ScrollView>

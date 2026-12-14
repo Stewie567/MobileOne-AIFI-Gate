@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">ONNX Detector</string>
+    <string-array name="preview_models">
+        <item>YOLO26n (COCO)</item>
+        <item>MobileOne Defects</item>
+    </string-array>
+</resources>

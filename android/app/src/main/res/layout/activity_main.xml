@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <Spinner
+        android:id="@+id/modelSpinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:contentDescription="Detection model selector"
+        tools:entries="@array/preview_models" />
+
+    <TextView android:id="@+id/modelPrecisionNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" />
+    <Button android:id="@+id/openBenchmark" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="批量基准测试 / 导出结果" />
+
+    <RadioGroup
+        android:id="@+id/modeGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <RadioButton android:id="@+id/liveMode" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:checked="true" android:text="Live camera" />
+        <RadioButton android:id="@+id/imageMode" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Image" />
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/selectImageButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Choose image"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#111111">
+        <androidx.camera.view.PreviewView
+            android:id="@+id/previewView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+        <ImageView
+            android:id="@+id/imageView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:visibility="gone" />
+        <com.example.yolo11.DetectionOverlay
+            android:id="@+id/overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+
+    <TextView android:id="@+id/statusText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Loading model..." android:textAppearance="?attr/textAppearanceBodyMedium" android:textSize="18sp" android:paddingTop="6dp" android:paddingBottom="6dp" />
+    <TextView android:id="@+id/confidenceLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Confidence: 0.25" />
+    <SeekBar android:id="@+id/confidenceSeekBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="25" />
+    <TextView android:id="@+id/nmsLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="NMS: 0.45" />
+    <SeekBar android:id="@+id/nmsSeekBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="45" />
+</LinearLayout>
