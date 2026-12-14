@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.webp binary
+*.jar binary
+dataset/labels/**/*.txt -text
+android/gradlew.bat text eol=crlf

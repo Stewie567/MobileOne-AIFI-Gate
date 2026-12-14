@@ -1,0 +1,6 @@
+# Run python verify_data.py first. Training data are unchanged.
+train: images/train
+val: filtered_val.txt
+test: filtered_test.txt
+nc: 4
+names: [block, crack, foreign, hole]
